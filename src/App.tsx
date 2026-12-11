@@ -12,6 +12,7 @@ import { TopHud } from './components/ui/TopHud';
 import { SwingGauge } from './components/ui/SwingGauge';
 import { SkillButton } from './components/ui/SkillButton';
 import { ClubBallPanel } from './components/ui/ClubBallPanel';
+import { Minimap } from './components/ui/Minimap';
 import { useGameStore } from './store/useGameStore';
 
 function getScoreLabel(strokes: number, par: number): string {
@@ -87,6 +88,7 @@ export function App() {
       <SkillButton />
       <SwingGauge />
       <ClubBallPanel />
+      <Minimap />
 
       {/* Center Status Banner (PANGYA!! / OB / NICE IN) */}
       {statusBanner && swingPhase !== 'holed' && (

@@ -6,6 +6,7 @@ import { useGameStore } from '../../store/useGameStore';
 
 export function GolferModel() {
   const swingPivotRef = useRef<THREE.Group>(null);
+  const sparkleRefs = useRef<(THREE.Mesh | null)[]>([null, null, null, null, null]);
   const ballPos = useGameStore((s) => s.ballPos);
   const lastSafePos = useGameStore((s) => s.lastSafePos);
   const aimYaw = useGameStore((s) => s.aimYaw);
@@ -18,14 +19,35 @@ export function GolferModel() {
       swingPivotRef.current.rotation.z = -gaugePos * 1.45;
     } else if (swingPhase === 'impact') {
       swingPivotRef.current.rotation.z = -gaugePos * 1.15;
-    } else if (swingPhase === 'flying' || swingPhase === 'holed') {
+    } else if (swingPhase === 'flying') {
       swingPivotRef.current.rotation.z = THREE.MathUtils.lerp(
         swingPivotRef.current.rotation.z,
         1.25,
         0.2
       );
+    } else if (swingPhase === 'holed') {
+      // Celebratory arms-up pose
+      swingPivotRef.current.rotation.z = THREE.MathUtils.lerp(
+        swingPivotRef.current.rotation.z,
+        -1.55,
+        0.15
+      );
     } else {
       swingPivotRef.current.rotation.z = Math.sin(clock.elapsedTime * 2) * 0.025;
+    }
+
+    // Idle floating golden-green sparkle particles around the golfer
+    if (swingPhase === 'idle') {
+      sparkleRefs.current.forEach((ref, i) => {
+        if (!ref) return;
+        const offset = i * 2.1;
+        ref.position.y = 0.9 + Math.sin(clock.elapsedTime * 2 + offset) * 0.18;
+        ref.position.z = Math.cos(clock.elapsedTime * 1.6 + offset) * 0.22;
+        ref.position.x = Math.sin(clock.elapsedTime * 1.3 + offset) * 0.16;
+        ref.rotation.z = clock.elapsedTime * 3 + offset;
+        ;(ref.material as THREE.MeshBasicMaterial).opacity =
+          0.55 + Math.sin(clock.elapsedTime * 4 + offset) * 0.25;
+      });
     }
   });
 
@@ -236,6 +258,27 @@ export function GolferModel() {
           </mesh>
         </group>
       </group>
+
+      {/* Floating golden-green sparkle particles when idle */}
+      {swingPhase === 'idle' && (
+        <group position={[0, 0.85, 0]}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <mesh
+              key={i}
+              ref={(el) => (sparkleRefs.current[i] = el)}
+              position={[(i % 2 === 0 ? -0.35 : 0.35), 0.4, (i - 2) * 0.25]}
+            >
+              <circleGeometry args={[0.05, 8]} />
+              <meshBasicMaterial
+                color="#fde047"
+                transparent
+                opacity={0.8}
+                side={THREE.DoubleSide}
+              />
+            </mesh>
+          ))}
+        </group>
+      )}
     </group>
   );
 }

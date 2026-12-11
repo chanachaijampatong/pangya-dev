@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
@@ -15,8 +15,23 @@ export function GolfBall() {
   const aimYaw = useGameStore((s) => s.aimYaw);
   const clubId = useGameStore((s) => s.clubId);
   const lastPangya = useGameStore((s) => s.lastPangya);
+  const lastSkillUsed = useGameStore((s) => s.lastSkillUsed);
   const advanceGauge = useGameStore((s) => s.advanceGauge);
   const updateSimState = useGameStore((s) => s.updateSimState);
+
+  const pangyaBurstRef = useRef<THREE.Mesh>(null);
+
+  // Trigger expanding burst animation when lastPangya becomes true
+  useFrame((_, delta) => {
+    if (lastPangya && pangyaBurstRef.current) {
+      const mesh = pangyaBurstRef.current;
+      const scale = (mesh.userData.scale ?? 0) + delta * 6;
+      mesh.scale.setScalar(scale);
+      (mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.5 - scale * 0.35);
+      mesh.userData.scale = scale;
+      if (scale > 2.6) mesh.scale.setScalar(0);
+    }
+  });
 
   useFrame((_, delta) => {
     if (swingPhase === 'power' || swingPhase === 'impact') {
@@ -42,7 +57,14 @@ export function GolfBall() {
     return pts;
   }, [ballPos, aimYaw, clubId]);
 
-  const trailColor = lastPangya ? '#38bdf8' : '#fef08a';
+  const trailColor =
+    lastSkillUsed === 'tomahawk'
+      ? '#f97316'
+      : lastSkillUsed === 'cobra'
+        ? '#a855f7'
+        : lastSkillUsed === 'power' || lastPangya
+          ? '#38bdf8'
+          : '#fef08a';
 
   return (
     <group>
@@ -80,6 +102,22 @@ export function GolfBall() {
         />
       )}
 
+      {/* Landing Zone Preview ring at club target distance along aimYaw */}
+      {swingPhase === 'idle' && (
+        <mesh
+          position={[aimPoints[aimPoints.length - 1][0], 0.021, aimPoints[aimPoints.length - 1][2]]}
+          rotation={[-Math.PI / 2, 0, 0]}
+        >
+          <ringGeometry args={[0, 0.55, 32]} />
+          <meshBasicMaterial
+            transparent
+            opacity={0.5}
+            color={lastSkillUsed === 'tomahawk' ? '#f97316' : '#38bdf8'}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      )}
+
       {/* Flight trail */}
       {simState.trail.length >= 2 && (
         <Line
@@ -89,6 +127,19 @@ export function GolfBall() {
           transparent
           opacity={0.85}
         />
+      )}
+
+      {/* Expanding Pangya impact ring burst */}
+      {lastPangya && (
+        <mesh ref={pangyaBurstRef} position={ballPos} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0, 0.6, 32]} />
+          <meshBasicMaterial
+            transparent
+            opacity={0.5}
+            color="#38bdf8"
+            side={THREE.DoubleSide}
+          />
+        </mesh>
       )}
     </group>
   );

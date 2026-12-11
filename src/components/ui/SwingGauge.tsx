@@ -118,6 +118,55 @@ export function SwingGauge() {
         </div>
 
         {/* Mascot PANGYA Sign over Sweet Spot (right: 14%) */}
+        {/* Cute inline SVG anime mascot face holding the PANGYA sign */}
+        <div
+          style={{
+            position: 'absolute',
+            right: '14%',
+            top: -62,
+            transform: 'translateX(-50%)',
+            pointerEvents: 'none',
+            filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.45))',
+          }}
+        >
+          <svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="faceGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="#ffe4cc" />
+                <stop offset="100%" stopColor="#f5d0b5" />
+              </linearGradient>
+            </defs>
+            {/* Head */}
+            <circle cx="48" cy="52" r="26" fill="url(#faceGrad)" stroke="#d97706" strokeWidth="2" />
+            {/* Bangs / hair */}
+            <path
+              d="M 22 40 Q 48 30 74 40 Q 74 58 48 58 Q 22 58 22 40 Z"
+              fill="#1d4ed8"
+            />
+            <path d="M 48 34 Q 62 38 74 46 Q 66 58 48 58" fill="#1e40af" />
+            {/* Eyes */}
+            <g fill="#0f172a">
+              <circle cx="38" cy="46" r="4" />
+              <circle cx="58" cy="46" r="4" />
+              <circle cx="39" cy="44.5" r="1.4" fill="#fff" />
+              <circle cx="59" cy="44.5" r="1.4" fill="#fff" />
+            </g>
+            {/* Blush */}
+            <ellipse cx="30" cy="54" rx="5" ry="3" fill="#fda4af" opacity="0.6" />
+            <ellipse cx="66" cy="54" rx="5" ry="3" fill="#fda4af" opacity="0.6" />
+            {/* Smile */}
+            <path d="M 42 60 Q 48 66 54 60" fill="none" stroke="#be123c" strokeWidth="2" strokeLinecap="round" />
+            {/* PANGYA sign board held by mascot */}
+            <rect x="26" y="72" width="44" height="16" rx="4" fill="#fef08a" stroke="#d97706" strokeWidth="2" />
+            <text x="48" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="900" fill="#1e293b">
+              PANGYA
+            </text>
+            {/* Arms holding sign */}
+            <path d="M 30 62 Q 24 66 26 74" fill="none" stroke="#f5d0b5" stroke-width="3" stroke-linecap="round" />
+            <path d="M 66 62 Q 72 66 70 74" fill="none" stroke="#f5d0b5" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+
         <div
           style={{
             position: 'absolute',

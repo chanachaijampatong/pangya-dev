@@ -101,7 +101,7 @@ export function ClubBallPanel() {
         </div>
 
         {/* Large Pangya Spin Control Ball */}
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative', display: 'inline-block' }}>
           <div
             style={{
               position: 'absolute',
@@ -168,6 +168,33 @@ export function ClubBallPanel() {
               }}
             />
           </div>
+
+          {/* Small SVG club head icon beside the spin ball */}
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            style={{
+              position: 'absolute',
+              right: -10,
+              bottom: -4,
+              display: 'block',
+            }}
+          >
+            <path
+              d="M 6 4 L 14 4 L 18 10 Q 20 14 16 18 L 10 18 Q 6 14 4 10 Z"
+              fill="#94a3b8"
+              stroke="#475569"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M 12 6 L 16 10"
+              stroke="#cbd5e1"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <circle cx="13" cy="13" r="1.5" fill="#fef08a" />
+          </svg>
         </div>
       </div>
     </div>
